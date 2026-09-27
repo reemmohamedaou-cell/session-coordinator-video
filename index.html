@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دور منسق السيشن · فيديو موشن جرافيك</title>
+<meta name="description" content="فيديو موشن جرافيك رأسي 9:16 يشرح دور منسق السيشن خطوة بخطوة.">
+<meta name="theme-color" content="#0B1033">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<link rel="preload" href="assets/fonts/marhey-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/readex-pro-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Viewport: letterboxes the fixed 1080×1920 stage to any window -->
+  <div id="viewport">
+    <div id="stage" aria-label="فيديو: دور منسق السيشن">
+      <div id="bg">
+        <div class="bgl" data-bg="0"></div>
+        <div class="bgl" data-bg="1"></div>
+        <div class="bgl" data-bg="2"></div>
+        <div class="bgl" data-bg="3"></div>
+        <div class="bgl" data-bg="4"></div>
+        <div class="bgl" data-bg="5"></div>
+        <div id="ruled"></div>
+        <div id="doodles"></div>
+      </div>
+      <div id="scenes"></div>
+      <div id="hud">
+        <div class="chip"><span class="chip-dot"></span><span class="chip-labels"></span></div>
+        <div class="segs"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div id="loading">جاري التحميل…</div>
+    </div>
+  </div>
+
+  <!-- Preview controls (not part of the video) -->
+  <div id="controls" dir="rtl">
+    <button id="btnPlay" title="تشغيل / إيقاف (Space)" aria-label="تشغيل أو إيقاف">
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4.5v15l12-7.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button id="btnRestart" title="إعادة من الأول (R)" aria-label="إعادة">
+      <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+    </button>
+    <div class="scrub" dir="ltr">
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="الوقت">
+      <div id="marks"></div>
+    </div>
+    <span id="time" dir="ltr">0:00 / 0:00</span>
+    <select id="speed" title="السرعة" aria-label="السرعة">
+      <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select>
+    <button id="btnFull" title="ملء الشاشة (F)" aria-label="ملء الشاشة">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM4 15h2v3h3v2H4zm14 3v-3h2v5h-6v-2z"/></svg>
+    </button>
+    <button id="btnHide" title="إخفاء الأزرار (H)" aria-label="إخفاء الأزرار">
+      <svg viewBox="0 0 24 24"><path d="M12 6c4.5 0 8.3 2.9 10 6-1.7 3.1-5.5 6-10 6S3.7 15.1 2 12c1.7-3.1 5.5-6 10-6zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 3l18 18-1.4 1.4L1.6 4.4z"/></svg>
+    </button>
+  </div>
+  <div id="hint">اضغط H لإظهار الأزرار</div>
+
+  <!-- Libraries (vendored, no CDN needed) -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/DrawSVGPlugin.min.js"></script>
+  <script src="js/vendor/MotionPathPlugin.min.js"></script>
+  <!-- Core -->
+  <script src="js/core/art.js"></script>
+  <script src="js/core/fx.js"></script>
+  <!-- Scenes, in playback order -->
+  <script src="js/scenes/00-intro.js"></script>
+  <script src="js/scenes/01-before.js"></script>
+  <script src="js/scenes/02-during.js"></script>
+  <script src="js/scenes/03-end-focus.js"></script>
+  <script src="js/scenes/99-outro.js"></script>
+  <!-- Timeline + controls -->
+  <script src="js/main.js"></script>
+</body>
+</html>
